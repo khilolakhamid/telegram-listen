@@ -3,6 +3,8 @@ import SwiftUI
 /// Player under the header: pause, title, speed and close.
 struct AudioPlayerBar: View {
     let player: SpeechPlayer
+    /// Author of the message.
+    let title: String
 
     /// Button under the finger, used to light up the glass before iOS 26.
     @State private var pressed: UnitPoint?
@@ -11,7 +13,7 @@ struct AudioPlayerBar: View {
     var body: some View {
         ZStack {
             VStack(spacing: -0.2) {
-                Text("Audio")
+                Text(title)
                     .font(.system(size: 14))
                     .foregroundStyle(Theme.Palette.text)
                     .frame(height: 17)

@@ -12,6 +12,8 @@ struct ChatView: View {
     @FocusState private var isComposerFocused: Bool
 
     @State private var speech = SpeechPlayer()
+    /// Kept after the end, while the player is disappearing.
+    @State private var speechAuthor = ""
     @State private var menu: MenuTarget?
     @State private var isMenuShown = false
 
@@ -103,7 +105,7 @@ struct ChatView: View {
                             .zIndex(1)
 
                         if speech.isActive {
-                            AudioPlayerBar(player: speech)
+                            AudioPlayerBar(player: speech, title: speechAuthor)
                                 .padding(.horizontal, Theme.Header.sideInset)
                                 .padding(.top, Theme.Player.topGap)
                                 .transition(
@@ -154,7 +156,9 @@ struct ChatView: View {
     private func perform(_ action: MessageAction, on message: ChatMessage) {
         switch action {
         case .copy: UIPasteboard.general.string = message.plainText
-        case .listen: speech.start(message)
+        case .listen:
+            speechAuthor = message.isOutgoing ? "You" : (message.sender ?? chat.peer).title
+            speech.start(message)
         default: break
         }
         closeMenu()
